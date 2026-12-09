@@ -2,7 +2,7 @@ name: GitHub Pages'e yayınla
 
 on:
   push:
-    branches: [main]
+    branches: [main, claude/stoic-turing-hdmdq5]
   workflow_dispatch:
 
 permissions:
