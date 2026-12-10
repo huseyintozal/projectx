@@ -1,10 +1,13 @@
 // Notlarım service worker — uygulamanın çevrimdışı açılmasını sağlar.
-const CACHE = 'notlarim-v1.0.0';
+const CACHE = 'notlarim-v2.0.0';
 const ASSETS = [
   './',
   'index.html',
   'styles.css',
-  'app.js',
+  'js/main.js', 'js/util.js', 'js/store.js', 'js/logic.js', 'js/parse.js', 'js/sync.js', 'js/ui.js',
+  'js/tasks-ui.js', 'js/settings.js', 'js/views/common.js', 'js/views/today.js', 'js/views/tasks.js',
+  'js/views/calendar.js', 'js/views/habits.js', 'js/views/goals.js', 'js/views/journal.js', 'js/views/focus.js',
+  'js/views/matrix.js', 'js/views/stats.js', 'js/views/review.js', 'js/views/notes.js',
   'manifest.webmanifest',
   'icons/icon.svg',
   'icons/icon-192.png',
@@ -41,4 +44,12 @@ self.addEventListener('fetch', (e) => {
       })
       .catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match('index.html')))
   );
+});
+
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+    for (const c of list) if ('focus' in c) return c.focus();
+    return self.clients.openWindow('./');
+  }));
 });

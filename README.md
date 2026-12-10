@@ -1,74 +1,50 @@
-# 📝 Notlarım
+# Hayat Planlayıcı — Notlarım v2
 
-Yapılacaklar ve kısa notlar için sade, hızlı bir uygulama. Telefona **uygulama gibi kurulur**, internetsiz de çalışır ve notlarını **GitHub'daki özel bir depoya** senkronize eder. Böylece telefon, bilgisayar ve tablette aynı liste olur.
+Telefona kurulabilen (PWA), verisi **senin GitHub deponda** duran, tüm hayatını planlayan uygulama.
 
-## Özellikler
+**Adres:** https://huseyintozal.github.io/projectx/
 
-- ✅ **Yapılacaklar**: tarih, öncelik, etiket, sabitleme, detay notu
-- 🗒️ **Notlar**: renkli kartlar, bağlantılar tıklanabilir
-- ⚡ **Hızlı ekleme**: tek satırda yaz, gerisini uygulama anlar
-  - `#etiket`: etiket ekler
-  - `bugün`, `yarın`, `@cuma`, `@pzt`, `@15.12`, `@haftaya`: tarih verir
-  - `!` yüksek, `!2` orta, `!3` düşük öncelik
-  - Örnek: `Faturayı öde yarın #ev !`
-- 📅 **Görünümler**: Bugün (gecikmişler dahil), Tümü, Yaklaşan, Notlar, Tamamlanan
-- 🔍 Arama, etiket filtresi, açık/koyu tema
-- ↩️ Tamamlama ve silmede "Geri al"
-- ☁️ GitHub senkronizasyonu: değişiklikler birkaç saniye içinde gönderilir. İki cihazdan aynı anda değişiklik yapılırsa öğe bazında birleştirilir.
-- 📴 Çevrimdışı çalışır, internet gelince kendi kendine senkronize olur
-- 💾 JSON olarak dışa ve içe aktarma
+## Neler var?
 
-Kurulum, derleme veya sunucu gerekmez. Saf HTML, CSS ve JavaScript ile yazıldı.
+| Bölüm | Ne yapar |
+|---|---|
+| **Bugün** | Selamlama, seri, seviye/XP, günün niyeti, haftanın 3 önceliği, alışkanlık şeridi, saatli program (zaman çizelgesi), gecikenler, ruh hali, odak kartı. *Günü planla* ve *günü kapat* ritüelleri |
+| **Görevler** | Gelen kutusu, yaklaşanlar, bir gün, alanlara/etiketlere göre filtre, arşiv. Alt görevler, tekrar, öncelik, süre, hatırlatma |
+| **Takvim** | Ay görünümü; tekrarlayan görevler, ruh hali ve alışkanlık doluluğu; seçili günün ajandası |
+| **Alışkanlıklar** | Haftalık ızgara, seriler, ısı haritası, 12 hazır şablon, günde N kez / haftanın belirli günleri |
+| **Hedefler** | İlerleme halkası, adımlar (bağlı görevler), sayısal hedef, son tarih geri sayımı |
+| **Günlük** | Ruh hali, enerji, 3 şükran, günün zaferi, dönen sorular, yıl pikselleri |
+| **Odak** | Pomodoro (25/5/15), göreve bağlı odak, 7 günlük grafik |
+| **Matris** | Eisenhower (sürükle-bırak) |
+| **Haftalık değerlendirme** | 6 adımlı sihirbaz |
+| **İstatistik** | Seviye, yıllık aktivite haritası, hayat çarkı radarı, ruh hali eğrisi, 18 rozet |
+| **Notlar** | Renkli not panosu |
 
----
+### Doğal dilde hızlı ekleme
 
-## Kurulum
-
-### 1) Uygulamayı yayınla (GitHub Pages)
-
-Bu depoda `main` dalına her gönderimde siteyi yayınlayan bir iş akışı var (`.github/workflows/pages.yml`).
-
-1. Depo → **Settings → Pages** → *Source* olarak **GitHub Actions** seç.
-2. `main` dalına gönder (veya Actions sekmesinden iş akışını elle çalıştır).
-3. Adres şöyle olur: `https://<kullanıcı-adın>.github.io/projectx/`
-
-> ℹ️ Ücretsiz GitHub hesaplarında Pages yalnızca **public** depolarda çalışır. Bu depoda kişisel veri yok (notlar ayrı ve özel bir depoda duruyor), bu yüzden bu depoyu public yapmak güvenli. İstemezsen Netlify veya Cloudflare Pages gibi bir servise de aynı dosyaları koyabilirsin.
-
-### 2) Notlar için özel bir depo aç
-
-1. GitHub'da yeni bir depo oluştur, örneğin `notlarim`, ve **Private** seç.
-2. **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**
-   - *Repository access*: **Only select repositories** → `notlarim`
-   - *Permissions → Repository permissions → Contents*: **Read and write**
-   - Süreyi istediğin gibi ayarla (süre dolunca yenisini girmen gerekir).
-3. Uygulamada ⚙️ **Ayarlar**'ı aç, kullanıcı adını, depo adını (`notlarim`) ve token'ı gir, sonra **Kaydet ve senkronize et**'e dokun.
-
-Notlar depoda `notlar.json` dosyasında tutulur. Her değişiklik bir commit olur, yani tam bir geçmişin de olur.
-
-### 3) Telefona kur
-
-- **iPhone (Safari)**: siteyi aç → Paylaş → **Ana Ekrana Ekle**
-- **Android (Chrome)**: siteyi aç → ⋮ menü → **Uygulamayı yükle** / **Ana ekrana ekle**
-- **Bilgisayar (Chrome/Edge)**: adres çubuğundaki "yükle" simgesi
-
-Her cihazda bir kere Ayarlar'dan GitHub bilgilerini girmen yeterli.
-
----
-
-## Güvenlik notu
-
-Token yalnızca o cihazın tarayıcısında (localStorage) saklanır ve sadece `api.github.com` adresine gönderilir. Token'ı **sadece not deposuna erişecek şekilde** (fine-grained) oluşturduğun için, sızsa bile diğer depolarına erişilemez. Cihazını kaybedersen token'ı GitHub'dan iptal etmen yeterli.
-
-## Yerelde çalıştırma
-
-```bash
-python3 -m http.server 8000
+```
+yarın 15:00 diş hekimi #sağlık
+her pazartesi ve perşembe spor 1 saat +sağlık
+haftaya cuma rapor teslim !1
+kitap oku @birgün
+15 aralık annemin doğum günü her yıl
 ```
 
-Ardından `http://localhost:8000` adresini aç.
+`#etiket` · `+alan` · `!1-3` öncelik · `@birgün` · `her gün / hafta içi / her ay` · `30dk / 1 saat` · `sabah / akşam / saat 3`
 
-## Klavye kısayolları (bilgisayarda)
+Kısayollar: `N` yeni, `/` ara, `F` odak, `1-9` sekmeler, `Ctrl+K` komut paleti.
 
-- `N`: yeni öğe yaz
-- `/`: ara
-- `Esc`: yazmayı bırak
+## GitHub senkronu
+
+1. Özel (private) bir depo aç, ör. `notlarim-veri`.
+2. GitHub → Settings → Developer settings → **Fine-grained token**: sadece o depo, *Contents: Read and write*.
+3. Uygulamada ⚙️ Ayarlar → sahip, depo, token gir.
+
+Veriler tek bir JSON dosyasında tutulur; cihazlar kayıt bazında birleştirilir (silinenler dahil). v1 verileri otomatik taşınır.
+
+## Telefona kurulum
+
+- **iPhone:** Safari → Paylaş → *Ana Ekrana Ekle*
+- **Android:** Chrome → ⋮ → *Uygulamayı yükle*
+
+Not: Hatırlatma bildirimleri uygulama açıkken (veya arka planda yakın zamanda açıkken) çalışır; sunucu olmadığı için tamamen kapalıyken bildirim gelmez.

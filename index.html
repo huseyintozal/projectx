@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Notlarım</title>
-  <meta name="description" content="Yapılacaklar ve kısa notlar — GitHub ile senkronize">
-  <meta name="theme-color" content="#f6f6fb" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121218" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Hayatını planla: görevler, alışkanlıklar, hedefler, günlük, odak — GitHub ile senkronize.">
+  <meta name="theme-color" content="#f5f5fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111117" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -17,157 +17,31 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app">
-    <header class="topbar">
-      <div class="title-wrap">
-        <h1 id="viewTitle">Bugün</h1>
-        <div class="subtitle" id="viewSubtitle"></div>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="icons/icon.svg" alt="" width="30" height="30">
+        <b>Notlarım</b>
+        <button class="icon-btn sync-btn" id="brandSync" data-act="sync-now" aria-label="Senkronize et"></button>
       </div>
-      <div class="top-actions">
-        <button class="icon-btn" id="searchBtn" aria-label="Ara" title="Ara"></button>
-        <button class="icon-btn sync-btn" id="syncBtn" aria-label="Senkronize et" title="Senkronize et"></button>
-        <button class="icon-btn" id="settingsBtn" aria-label="Ayarlar" title="Ayarlar"></button>
+      <button class="btn primary side-add" data-act="quick-add">+ Yeni ekle <kbd>N</kbd></button>
+      <button class="side-search" data-act="palette">Ara ve komutlar <kbd>⌘K</kbd></button>
+      <nav id="sideNav" class="side-nav"></nav>
+      <div class="side-title">Hayat alanları</div>
+      <nav id="sideAreas" class="side-nav"></nav>
+      <div class="side-bottom">
+        <div id="sideLevel"></div>
+        <button class="nav-link" data-act="settings"><span class="gear"></span><span>Ayarlar</span></button>
       </div>
-    </header>
-
-    <div class="search-wrap" id="searchWrap" hidden>
-      <input type="search" id="searchInput" placeholder="Notlarda ara…" autocomplete="off">
+    </aside>
+    <div class="main">
+      <div id="focusBar" class="focus-bar" hidden></div>
+      <main id="view" class="view"></main>
     </div>
-
-    <nav class="tabs" id="tabs" aria-label="Görünümler"></nav>
-    <div class="tag-bar" id="tagBar"></div>
-
-    <main class="list" id="list" aria-live="polite"></main>
   </div>
-
-  <form class="composer" id="composer" autocomplete="off">
-    <div class="preview" id="preview"></div>
-    <div class="composer-row">
-      <button type="button" class="type-toggle" id="typeToggle" aria-label="Tür değiştir"></button>
-      <input id="quickInput" enterkeyhint="done" placeholder="Yapılacak ekle…  (#etiket  yarın  !)" maxlength="2000">
-      <button type="submit" class="add-btn" id="addBtn" aria-label="Ekle"></button>
-    </div>
-  </form>
-
-  <!-- Düzenleme penceresi -->
-  <dialog class="sheet" id="editor">
-    <form method="dialog" class="sheet-inner" id="editorForm">
-      <div class="sheet-handle"></div>
-      <div class="sheet-head">
-        <div class="seg" id="edType">
-          <button type="button" data-type="todo">Yapılacak</button>
-          <button type="button" data-type="note">Not</button>
-        </div>
-        <button type="button" class="icon-btn" id="edPin" aria-label="Sabitle" title="Sabitle"></button>
-      </div>
-      <textarea id="edText" rows="1" placeholder="Başlık" class="ed-title"></textarea>
-      <textarea id="edNote" rows="3" placeholder="Detay / not ekle…" class="ed-note"></textarea>
-
-      <div class="field" id="dueField">
-        <label>Tarih</label>
-        <div class="chips">
-          <button type="button" class="chip" data-due="0">Bugün</button>
-          <button type="button" class="chip" data-due="1">Yarın</button>
-          <button type="button" class="chip" data-due="7">Haftaya</button>
-          <input type="date" id="edDue" class="date-input">
-          <button type="button" class="chip ghost" data-due="">Yok</button>
-        </div>
-      </div>
-
-      <div class="field" id="prioField">
-        <label>Öncelik</label>
-        <div class="seg prio" id="edPrio">
-          <button type="button" data-p="0">Yok</button>
-          <button type="button" data-p="3">Düşük</button>
-          <button type="button" data-p="2">Orta</button>
-          <button type="button" data-p="1">Yüksek</button>
-        </div>
-      </div>
-
-      <div class="field" id="colorField">
-        <label>Renk</label>
-        <div class="swatches" id="edColor"></div>
-      </div>
-
-      <div class="field">
-        <label for="edTags">Etiketler</label>
-        <input id="edTags" placeholder="iş, ev, alışveriş" autocomplete="off">
-      </div>
-
-      <div class="sheet-foot">
-        <button type="button" class="btn danger" id="edDelete">Sil</button>
-        <span class="muted small" id="edMeta"></span>
-        <button type="submit" class="btn primary" value="save">Tamam</button>
-      </div>
-    </form>
-  </dialog>
-
-  <!-- Ayarlar -->
-  <dialog class="sheet" id="settings">
-    <form method="dialog" class="sheet-inner" id="settingsForm">
-      <div class="sheet-handle"></div>
-      <h2>Ayarlar</h2>
-
-      <section class="card">
-        <h3>GitHub senkronizasyonu</h3>
-        <p class="muted small">Notların GitHub'daki <b>özel (private)</b> bir depoda tek bir JSON dosyası olarak saklanır. Tüm cihazlarında aynı bilgileri girmen yeterli.</p>
-        <div class="grid2">
-          <div class="field"><label for="ghOwner">Kullanıcı adı</label><input id="ghOwner" placeholder="kullanici" autocapitalize="off" spellcheck="false"></div>
-          <div class="field"><label for="ghRepo">Depo</label><input id="ghRepo" placeholder="notlarim" autocapitalize="off" spellcheck="false"></div>
-          <div class="field"><label for="ghPath">Dosya</label><input id="ghPath" placeholder="notlar.json" autocapitalize="off" spellcheck="false"></div>
-          <div class="field"><label for="ghBranch">Dal (boş = varsayılan)</label><input id="ghBranch" placeholder="main" autocapitalize="off" spellcheck="false"></div>
-        </div>
-        <div class="field">
-          <label for="ghToken">Erişim anahtarı (token)</label>
-          <input id="ghToken" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false">
-          <p class="muted small">GitHub → Settings → Developer settings → <b>Fine-grained tokens</b>. Sadece not deposunu seç, <i>Contents: Read and write</i> izni ver. Anahtar yalnızca bu cihazda saklanır.</p>
-        </div>
-        <div class="row">
-          <button type="button" class="btn primary" id="ghConnect">Kaydet ve senkronize et</button>
-          <button type="button" class="btn ghost" id="ghDisconnect">Bağlantıyı kaldır</button>
-        </div>
-        <p class="small" id="ghStatus"></p>
-      </section>
-
-      <section class="card">
-        <h3>Görünüm</h3>
-        <div class="seg" id="themeSeg">
-          <button type="button" data-theme="auto">Otomatik</button>
-          <button type="button" data-theme="light">Açık</button>
-          <button type="button" data-theme="dark">Koyu</button>
-        </div>
-      </section>
-
-      <section class="card">
-        <h3>Yedek</h3>
-        <div class="row">
-          <button type="button" class="btn ghost" id="exportBtn">Dışa aktar (JSON)</button>
-          <label class="btn ghost file-btn">İçe aktar<input type="file" id="importInput" accept="application/json,.json" hidden></label>
-        </div>
-      </section>
-
-      <section class="card help">
-        <h3>Hızlı ekleme ipuçları</h3>
-        <ul class="small">
-          <li><code>#etiket</code> — etiket ekler</li>
-          <li><code>bugün</code>, <code>yarın</code>, <code>@cuma</code>, <code>@15.12</code> — tarih verir</li>
-          <li><code>!</code> yüksek, <code>!2</code> orta, <code>!3</code> düşük öncelik</li>
-          <li>Soldaki düğmeyle <b>yapılacak</b> / <b>not</b> arasında geçiş yap</li>
-        </ul>
-      </section>
-
-      <div class="sheet-foot">
-        <span class="muted small" id="appVersion"></span>
-        <button type="submit" class="btn primary">Kapat</button>
-      </div>
-    </form>
-  </dialog>
-
-  <div class="toast" id="toast" role="status" hidden>
-    <span id="toastText"></span>
-    <button type="button" id="toastAction"></button>
-  </div>
-
-  <script src="app.js"></script>
+  <nav id="tabbar" class="tabbar" aria-label="Ana gezinme"></nav>
+  <button id="fab" class="fab" data-act="quick-add" aria-label="Yeni ekle"></button>
+  <noscript>Bu uygulama JavaScript gerektirir.</noscript>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
